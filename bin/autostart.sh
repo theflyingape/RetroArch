@@ -16,11 +16,14 @@ let -i blocks=`sudo tune2fs -l $rootdev | grep 'Reserved block count' | awk -F: 
 [ $blocks -ne 65536 ] && sudo tune2fs -r $(( 64 * 1024 )) $rootdev
 
 #
+# override NetworkManager power management annoying reset of my settings
+#sudo nmcli connection modify preconfigured 802-11-wireless.powersave 2
+
+#
 # check for this machine's Bluetooth adapter to fix the gap with Plasma control
 ADAPTER=$(bluetoothctl list | awk '{print $2}')
 if ! grep -cq "${ADAPTER}_powered=true" ~/.config/bluedevilglobalrc ; then
-
-cat > ~/.config/bluedevilglobalrc <<EOD
+	cat > ~/.config/bluedevilglobalrc <<-EOD
 [Adapters]
 ${ADAPTER}_powered=true
 
@@ -30,8 +33,7 @@ connectedDevices=
 [Global]
 launchState=enable
 EOD
-
-bluetoothctl power on
+	bluetoothctl power on
 fi
 
 # count of active network adapters
@@ -48,8 +50,14 @@ fi
 
 # assure critical logical links have not changed ... 
 RA=/retroarch
-[ -n "$XDG_RUNTIME_DIR" ] && RT="$XDG_RUNTIME_DIR" || RT=/run/user/$UID
 makelink "${RA}" "${HOME}/.config/"
+
+[ -n "$XDG_RUNTIME_DIR" ] && RT="$XDG_RUNTIME_DIR" || RT=/run/user/$UID
+RT="${RT}${RA}"
+[ -d "${RT}" ] || mkdir "${RT}"
+makelink "${RT}/" "${RA}/tmp"
+RT="${RA}/tmp"
+
 makelink "${RA}/playlists/builtin/content_favorites.lpl" "${RT}/"
 makelink "${RA}/retroarch-keychain.cfg" "${RT}/"
 makelink "${RA}/retroarch-keychain.key" "${RT}/"
@@ -70,12 +78,18 @@ if lsusb | grep 'Raspberry Pi' | grep -qc 'Keyboard' ; then
 		$RT/retroarch.cfg
 fi
 
+# enable any mouse button mapping(s)
+if ! pidof -q thd ; then
+	sudo thd --triggers $HOME/.config/triggerhappy/mouse.conf --uinput /dev/uinput \
+		/dev/input/by-id/*-event-mouse &> /dev/null &
+fi
+
 # checks between Raspberry models, else assume a gamer Linux PC  :)
 case $MODEL in
 linux)
 	;;
 Pi4*)
-	sed -i 's/menu_shader_pipeline = ".*"/menu_shader_pipeline = "0"/' "$RA/retroarch.cfg"
+	sed -i 's/menu_shader_pipeline = ".*"/menu_shader_pipeline = "0"/' "$RT/retroarch.cfg"
 	makelink "libCameraInterface.pi4" "$RA/scripts/Lightgun/Application/libCameraInterface.so"
 	makelink "libSdlInterface.pi4" "$RA/scripts/Lightgun/Application/libSdlInterface.so"
 	shader=$( grep shader_enable "$RA/config/Beetle PCE/Beetle PCE.cfg" | awk -F= '{ print $2 }' | tr -d [:punct:][:space:] )

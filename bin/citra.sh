@@ -1,0 +1,1 @@
+retroarch --config=/run/user/1000/retroarch.cfg -v "--appendconfig=/retroarch/play.cfg|/retroarch/one-shot.cfg|/retroarch/console.cfg" -L citra "/retroarch/roms/3DS/Pinball Hall of Fame - The Williams' Collection (USA).3ds"

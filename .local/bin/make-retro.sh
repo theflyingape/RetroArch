@@ -49,8 +49,8 @@ if [ "$1" = "deps" ]; then
 		mame* moria mplayer-gui mpv nestopia neverball neverputt pysol* stella timidity \
 		vice vlc widelands
 	# more toys
-	sudo apt install btop cc65 cc65-doc clinfo dstat fastfetch fbi flatpak gamemode jq \
-		lastlog2 libxml2-utils mc rclone socat tmux xq
+	sudo apt install btop cc65 cc65-doc clinfo dialog dstat fastfetch fbi flatpak gamemode jq \
+		lastlog2 libxml2-utils mc rclone socat tmux wtype xq zenity
 
 	sudo apt update && sudo apt upgrade
 	sudo rpi-eeprom-update -a
@@ -63,19 +63,21 @@ cd ~
 [ -d build ] || mkdir build
 
 echo 
-echo " 1) RetroArch           11) Genesis        21) Amiga"
-echo " 2) EmulationStation    12) MAME 2003+     22) Phillips CDi"
-echo " 3) Atari 800           13) MAME           23) SNES (Pi 4)"
-echo " 4) SNES (Pi 5)         14) NES            24) Atari 2600"
-echo " 5) Game Boy + Color    15) N64            25) Commodore 8-bit"
-echo " 6) Game Boy Advance    16) SuperGrafX     26) Sharp X68000"
-echo " 7) GameCube            17) Neo Geo CD     27) Super project"
-echo " 8) DOS                 18) 3DO            "
-echo " 9) FBNeo (Light)       19) PlayStation    "
-echo "10) Dreamcast           20) PSP            "
+echo " 1) RetroArch           11) MAME 2003+     21) Phillips CDi"
+echo " 2) EmulationStation    12) MAME           22) SNES (Pi 4)"
+echo " 3) Atari 800           13) NES            23) Atari 2600 (new)"
+echo " 4) SNES (Pi 5)         14) N64            24) Commodore 8-bit"
+echo " 5) Game Boy + Color    15) SuperGrafX     25) Sharp X68000"
+echo " 6) Game Boy Advance    16) Neo Geo CD     26) Super Project"
+echo " 7) GameCube            17) 3DO            "
+echo " 8) FBNeo (Light)       18) PlayStation    "
+echo " 9) Dreamcast           19) PSP            "
+echo "10) Genesis             20) Amiga          "
 echo 
 echo -n "Rebuild which core(s)? "
 read cores
+
+cores=$( echo $cores | tr ',' ' ' )
 
 for core in $cores; do
 
@@ -87,7 +89,8 @@ case $core in
 cd RetroArch
 
 if git pull ; then
-	cp -v ~/Documents/led_sys_linux.c led/drivers/
+	#cp -v ~/Documents/led_sys_linux.c led/drivers/
+	sed -i 's|\| VK_IMAGE_USAGE_SAMPLED_BIT;|;|' gfx/common/vulkan_common.c
 
 	echo -n "Rebuild RetroArch? "
 	read yn
@@ -119,9 +122,9 @@ if git pull ; then
 		--enable-kms --enable-opengl --enable-qt --enable-sixel --enable-wayland \
 		--enable-opengles --enable-opengles3 --enable-opengles3_1 --enable-opengles3_2 \
 		--enable-opengl_core --enable-sdl3 --enable-vulkan --enable-vulkan_display \
-		--enable-alsa --enable-bluetooth --enable-ffmpeg --enable-networkgamepad \
-		--enable-crtswitchres --enable-pipewire --enable-pulse \
-		--enable-dbus --enable-hid --enable-libshake --enable-rpiled --enable-udev \
+		--enable-alsa --enable-bluetooth --enable-ffmpeg --enable-webmplayer \
+		--enable-crtswitchres --enable-networkgamepad --enable-pipewire --enable-pulse \
+		--enable-dbus --enable-hid --enable-rpiled --enable-udev \
 		--enable-ssl --enable-systemd --enable-wifi \
 		--enable-threads --enable-thread_storage --enable-zlib \
 	|| exit
@@ -149,7 +152,6 @@ if [ ! -d batocera-emulationstation ]; then
 fi
 
 cd batocera-emulationstation
-#rm -fv locale/emulationstation2.pot
 rm -rf locale/lang/* 
 
 if git pull ; then
@@ -158,8 +160,9 @@ if git pull ; then
 	read yn
 
 	if [ "$yn" = "y" ]; then
+		#micro build/batocera-emulationstation/es-core/src/Settings.cpp
 		#cmake -DUSE_MESA_GLES=On -DGLES3=On -DENABLE_PULSE=On -DDISABLE_KODI=On . &> cmake.log
-		cmake -DGLES3=On -DENABLE_PULSE=On -DDISABLE_KODI=On . &> cmake.log
+		cmake -DBATOCERA=OFF -DCHEEVOS_DEV_LOGIN="z=magapi&y=n4OBTnalzxDECIVXNU8LS1mijqJpSqmj" -DGLES3=On -DENABLE_PULSE=On -DDISABLE_KODI=On . &> cmake.log
 		if time make -j4 ; then
 			mv -v /retroarch/bin/emulationstation /retroarch/bin/older/
 			#cp -v emulationstation /retroarch/bin/
@@ -168,6 +171,9 @@ if git pull ; then
 			rsync -acv resources /retroarch/
 		fi
 	fi
+else
+	rm -fv locale/emulationstation2.pot
+	echo "try again?"
 fi
 	;;
 3)	
@@ -244,17 +250,12 @@ if [ "$yn" = "y" ]; then
 	[ -d build ] && rm -rf build
 	mkdir build
 	cd build
-	cmake -DLIBRETRO=ON -DENABLE_TESTS=OFF ..
+	cmake -DLIBRETRO=ON -DENABLE_TESTS=OFF -DENABLE_X11=OFF -DUSE_MGBA=OFF -DUSE_RETRO_ACHIEVEMENTS=ON ..
 	make clean
 	time make -j4 && cp -v dolphin_libretro.so /retroarch/cores/
 fi
 	;;
 8)	
-ls -lh /retroarch/cores/dosbox_pure_libretro.so
-echo -n "Rebuild DOSBox Pure core? "
-read yn
-
-
 ls -lh /retroarch/cores/fbneo_libretro.so
 echo -n "Rebuild FinalBurn Neo (Light) core? "
 read yn
@@ -424,14 +425,19 @@ fi
 	;;
 19)	
 ls -lh /retroarch/cores/ppsspp_libretro.so
-echo -n "Rebuild PPSSPP core only out of libretro-super? "
+echo -n "Rebuild PPSSPP core only (using Super Project)? "
 read yn
 
 if [ "$yn" = "y" ]; then
-	[ -d libretro-super ] || git clone https://github.com/libretro/libretro-super.git
-	cd libretro-super/
+	if [ ! -d libretro-super ]; then
+		git clone https://github.com/libretro/libretro-super.git
+		cd libretro-super
+		mv -v build-config.sh build-config.save
+		cp -v ~/Documents/build-config.sh .
+		cd -
+	fi
+	cd libretro-super
 	git pull
-	SHALLOW_CLONE=1 ./libretro-fetch.sh retroarch
 
 	cd libretro-ppsspp
 	time ./b.sh --rpi64 --libretro
@@ -503,20 +509,6 @@ if git pull ; then
 fi
 	;;
 24)	
-ls -lh /retroarch/cores/stella2014_libretro.so
-echo -n "Rebuild Stella 2014 (Atari 2600) core? "
-read yn
-
-if [ "$yn" = "y" ]; then
-	[ -d stella2014-libretro ] || git clone https://github.com/libretro/stella2014-libretro
-	cd stella2014-libretro
-	git pull
-
-	time make -j4
-	cp -v stella2014_libretro.so /retroarch/cores/
-fi
-	;;
-25)	
 ls -lh /retroarch/cores/vice_*_libretro.so
 echo -n "Rebuild VICE (Commodore 8-bit) core? "
 read yn
@@ -533,7 +525,7 @@ if [ "$yn" = "y" ]; then
 	done
 fi
 	;;
-26)	
+25)	
 ls -lh /retroarch/cores/px68k_libretro.so
 echo -n "Rebuild X68000 (Sharp) core? "
 read yn
@@ -548,17 +540,27 @@ if [ "$yn" = "y" ]; then
 	cp -v px68k_libretro.so /retroarch/cores/
 fi
 	;;
-27)	
-echo -n "Rebuild cores from Super project (Pi5: 6+ or Pi4: 20+ hours)? "
+26)	
+echo -n "Rebuild relevent cores usable here but from Libretro Super project? "
 read yn
 
 if [ "$yn" = "y" ]; then
-	[ -d libretro-super ] || git clone https://github.com/libretro/libretro-super.git
+	if [ ! -d libretro-super ]; then
+		git clone https://github.com/libretro/libretro-super.git
+		cd libretro-super
+		mv -v build-config.sh build-config.save
+		cp -v ~/Documents/build-config.sh .
+		cd -
+	fi
 	cd libretro-super
 	git pull
 
-	SHALLOW_CLONE=1 ./libretro-fetch.sh retroarch
-	time make -j4
+	#SHALLOW_CLONE=1 ./libretro-fetch.sh retroarch
+	time make
+
+	cd dist/unix
+	find . -name '*.so' -exec du -b {} /retroarch/cores/{} \; 2> /dev/null | less
+	echo "copy/test any new core made here from $PWD -> /retroarch/cores"
 fi
 	;;
 *)

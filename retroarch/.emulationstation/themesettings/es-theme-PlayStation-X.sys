@@ -11,6 +11,8 @@
 	<bool name="ShowSaveStates" value="true" />
 	<bool name="StopMusicOnScreenSaver" value="false" />
 	<bool name="TTS" value="true" />
+	<bool name="VideoAudio" value="false" />
+	<bool name="VideoLowersMusic" value="false" />
 	<bool name="global.netplay" value="true" />
 	<bool name="global.retroachievements" value="true" />
 	<bool name="global.retroachievements.challenge_indicators" value="true" />
@@ -18,14 +20,14 @@
 	<bool name="global.retroachievements.hardcore" value="true" />
 	<bool name="global.retroachievements.leaderboards" value="true" />
 	<bool name="global.retroachievements.richpresence" value="true" />
-	<int name="MusicVolume" value="80" />
+	<int name="MaxVRAM" value="250" />
+	<int name="MusicVolume" value="60" />
 	<int name="ScreenSaverSwapImageTimeout" value="30000" />
 	<int name="ScreenSaverTime" value="240000" />
 	<int name="audio.display_titles_time" value="5" />
 	<int name="recent.sort" value="7" />
-	<string name="CollectionSystemsAuto" value="4players,_action,_adventure,_beatemup,_casino,_casual,_educational,_fight,_pinball,_platform,_playingcards,_puzzle,_racedriving,_roleplayings,_shootemup,_shooter,_sports,_strategy,all,favorites,neverplayed,retroachievements" />
+	<string name="CollectionSystemsAuto" value="4players,_adventure,_beatemup,_casino,_educational,_fight,_pinball,_platform,_racedriving,_roleplayings,_shootemup,_shooter,_sports,_strategy,favorites,recent,retroachievements" />
 	<string name="GamelistViewStyle" value="ps4Style" />
-	<string name="LastSystem" value="saturn" />
 	<string name="ScrapperImageSrc" value="sstitle" />
 	<string name="ScreenSaverBehavior" value="random video" />
 	<string name="ScreenSaverDecorations" value="random" />
@@ -33,20 +35,22 @@
 	<string name="ShowFlags" value="auto" />
 	<string name="ShowTags" value="auto" />
 	<string name="SortSystems" value="releaseDate" />
+	<string name="StartupSystem" value="retroachievements" />
 	<string name="ThemeColorSet" value="blue" />
 	<string name="ThemeIconSet" value="position" />
 	<string name="ThemeRegionName" value="us" />
 	<string name="ThemeSet" value="es-theme-PlayStation-X" />
-	<string name="audio.volume" value="88" />
+	<string name="audio.volume" value="50" />
 	<string name="daphne.HiddenExt" value="zip" />
 	<string name="daphne.ShowFlags" value="auto" />
 	<string name="gba.FolderViewMode" value="always" />
 	<string name="gba.ShowFlags" value="auto" />
-	<string name="global.netplay.nickname" value="theflyingape" />
+	<string name="global.netplay.nickname" value="MAGA Pi Punk" />
 	<string name="global.netplay.port" value="55435" />
-	<string name="global.retroachievements.password" value="password" />
-	<string name="global.retroachievements.token" value="" />
-	<string name="global.retroachievements.username" value="new" />
+	<string name="global.retroachievements.password" value="pimagatrial" />
+	<string name="global.retroachievements.token" value="lJxkgTouN4boYOlf" />
+	<string name="global.retroachievements.username" value="magapi" />
+	<string name="global.retroachievements.webapikey" value="pxu0FeZdtRBb9SNX587ILRYmT4rRCFtW" />
 	<string name="global.savestates" value="2" />
 	<string name="global.video_driver" value="vulkan" />
 	<string name="mame[&quot;10yard.zip&quot;].core" value="mame" />
@@ -69,6 +73,8 @@
 	<string name="mame[&quot;spiders.zip&quot;].emulator" value="libretro" />
 	<string name="mame[&quot;ssriders.zip&quot;].core" value="mame" />
 	<string name="mame[&quot;ssriders.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;tempest.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;tempest.zip&quot;].emulator" value="libretro" />
 	<string name="subset.animated-backg" value="NO" />
 	<string name="subset.blurfx" value="no" />
 	<string name="subset.dummy-data" value="none" />

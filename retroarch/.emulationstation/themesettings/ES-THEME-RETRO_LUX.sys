@@ -11,7 +11,8 @@
 	<bool name="ShowManualIcon" value="true" />
 	<bool name="ShowSaveStates" value="true" />
 	<bool name="StopMusicOnScreenSaver" value="false" />
-	<bool name="TTS" value="true" />
+	<bool name="VideoAudio" value="false" />
+	<bool name="VideoLowersMusic" value="false" />
 	<bool name="global.netplay" value="true" />
 	<bool name="global.retroachievements" value="true" />
 	<bool name="global.retroachievements.challenge_indicators" value="true" />
@@ -19,12 +20,13 @@
 	<bool name="global.retroachievements.hardcore" value="true" />
 	<bool name="global.retroachievements.leaderboards" value="true" />
 	<bool name="global.retroachievements.richpresence" value="true" />
-	<int name="MusicVolume" value="80" />
+	<int name="MaxVRAM" value="250" />
+	<int name="MusicVolume" value="60" />
 	<int name="ScreenSaverSwapImageTimeout" value="30000" />
 	<int name="ScreenSaverTime" value="240000" />
 	<int name="audio.display_titles_time" value="5" />
 	<int name="recent.sort" value="7" />
-	<string name="CollectionSystemsAuto" value="_educational,_pinball,_racedriving,_sports,all,favorites,recent" />
+	<string name="CollectionSystemsAuto" value="2players,_pinball,_puzzle,_racedriving,_roleplayings,_sports,favorites,recent" />
 	<string name="GamelistViewStyle" value="detailed" />
 	<string name="ScrapperImageSrc" value="sstitle" />
 	<string name="ScreenSaverBehavior" value="random video" />
@@ -37,16 +39,16 @@
 	<string name="ThemeRegionName" value="us" />
 	<string name="ThemeSet" value="ES-THEME-RETRO_LUX" />
 	<string name="ThemeSystemView" value="wheel" />
-	<string name="audio.volume" value="83" />
+	<string name="audio.volume" value="50" />
 	<string name="daphne.HiddenExt" value="zip" />
 	<string name="daphne.ShowFlags" value="auto" />
 	<string name="gba.FolderViewMode" value="always" />
 	<string name="gba.ShowFlags" value="auto" />
-	<string name="global.netplay.nickname" value="theflyingape" />
+	<string name="global.netplay.nickname" value="MAGA Pi Punk" />
 	<string name="global.netplay.port" value="55435" />
-	<string name="global.retroachievements.password" value="password" />
-	<string name="global.retroachievements.token" value="" />
-	<string name="global.retroachievements.username" value="new" />
+	<string name="global.retroachievements.password" value="pimagatrial" />
+	<string name="global.retroachievements.token" value="lJxkgTouN4boYOlf" />
+	<string name="global.retroachievements.username" value="magapi" />
 	<string name="global.savestates" value="2" />
 	<string name="global.video_driver" value="vulkan" />
 	<string name="mame[&quot;10yard.zip&quot;].core" value="mame" />

@@ -9,7 +9,7 @@ if [ -n "$DISPLAY" ]; then
 	zenity --question --no-wrap --timeout=300 --width=512 \
 	--icon "$HOME/.local/share/icons/retroarch-96x96.png" \
 	--title="Console Playlists Menu" \
-	--text="<big>Linux KMS console mode <i>without the overhead</i>\n</big><tt> </tt>${MESA}\n\n<tt>    </tt><i>Read the</i> <tt>HELP</tt> <i>document for full details.</i>\n<big>\n<tt>   </tt>&#127482;&#127480;<tt> </tt><span foreground='red'><b>M</b>y <b>A</b>wesome <b>G</b>ames <b>A</b>rchive</span></big>\n<tt>       </tt>&#169;2021-2026<tt> </tt><span foreground='midnight blue' underline='none'><a href='https://github.com/theflyingape' title='GitHub'>The Flying Ape &#128279; </a></span>" \
+	--text="<big>Linux KMS console mode <i>without the overhead</i>\n</big><tt> </tt>${MESA}\n\n<tt>    </tt><i>Read the</i> <tt>HELP</tt> <i>document for full details.</i>\n<big>\n<tt>   </tt>&#127482;&#127480;<tt> </tt><span foreground='red'><b>V</b>intage <b>E</b>lectronics</span> / <span foreground='blue'><b>T</b>imeless <b>O</b>dyssey</span></big>\n<tt>       </tt>&#169;2021-2026<tt> </tt><span foreground='midnight blue' underline='none'><a href='https://github.com/theflyingape' title='GitHub'>The Flying Ape &#128279; </a></span>" \
 	 --cancel-label="🚫 Exit back to Desktop" --ok-label="🎮 Switch to Linux shell"
 	declare -i PLAY=$?
 	[ $PLAY -eq 0 ] || exit

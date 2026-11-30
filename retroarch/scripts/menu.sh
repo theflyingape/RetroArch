@@ -22,7 +22,7 @@ sudo lastlog2 --clear --user $USER
 
 DOC="$HOME/Bookshelf/"
 RA=/retroarch
-RT=/run/user/$UID
+RT="${RA}/tmp"
 
 ARCADES=(
 	"AMC Bowl ${OFF}(Warwick, 19${ON}79${OFF})"
@@ -188,6 +188,7 @@ input() {
 		#out -n "\e[${WIDTH}C\e[21D ${KEY}$ev:${RED}$sym${OFF}:$sel ${RC}" ; sleep 0.25
 		# ok, now start cooking ...
 		[[ $sym =~ ^BTN_[A|B|X|Y]$ || $sym =~ ^BTN_LEFT ]] && sym="BTN_GAMEPAD"
+		[[ $sym =~ ^BTN_MIDDLE ]] && sym="KEY_!"
 		[[ $sym =~ ^BTN_MODE ]] && sym="KEY_TAB"
 		[[ $sym =~ ^BTN_RIGHT ]] && sym="KEY_ESC"
 		got="${sym:4}"
@@ -621,20 +622,20 @@ laserdiscs() {
 
 main() {
 	crt
-	frame "\e[A\e[50C ${ON}\x0elqqqqqqqqqqqqqqqqqqqqqqu${KEY}\x0eah\x0f \e[1mMy \e[0;47m${RED}A${YELLOW}r${GREEN}c${CYAN}a${BLUE}d${MAGENTA}e ${KEY}\x0eha${ON}tqqqqqqqqqqqqqqqqqqqqqq "
-	frame "                                                   ${ON}${VBAR}${OFF}  ${DOT}${DIM}a${OFF}  Asteroids        ${DOT}${DIM}n${OFF}  Donkey Kong     ${DOT}${DIM}A${OFF}  Astro Blaster"
-	frame " »${DIM}0${OFF}  COIN-OP       137   •${DIM}5${OFF}  Party Games       16  ${ON}${VBAR}${OFF}  ${DOT}${DIM}b${OFF}  Bubble Bobble    ${DOT}${DIM}o${OFF}  Jungle King     ${DOT}${DIM}B${OFF}  Black Tiger"
-	frame " »${DIM}1${OFF}  CART          395   •${DIM}6${OFF}  Pinball Sims       6  ${ON}${VBAR}${OFF}  ${DOT}${DIM}c${OFF}  Carnival         ${DOT}${DIM}p${OFF}  Moon Patrol     ${DOT}${DIM}C${OFF}  Cyberball"
-	frame " »${DIM}2${OFF}  FLOPPY        151   •${DIM}7${OFF}  RTS / Turn-based  10  ${ON}${VBAR}${OFF}  ${DOT}${DIM}d${OFF}  Mr. Do!          ${DOT}${DIM}q${OFF}  Ripoff          ${DOT}${DIM}D${OFF}  Defender"
-	frame " »${DIM}3${OFF}  CD-ROM        104   •${DIM}8${OFF}  Analog Controls   30  ${ON}${VBAR}${OFF}  ${DOT}${DIM}e${OFF}  Elevator Action  ${DOT}${DIM}r${OFF}  Robotron: 2084  ${DOT}${DIM}F${OFF}  Phoenix"
-	frame " »${DIM}4${OFF}  HANDHELD       91   •${DIM}9${OFF}  Homebrews          5  ${ON}${VBAR}${OFF}  ${DOT}${DIM}f${OFF}  Frogger          ${DOT}${DIM}s${OFF}  Spiders         ${DOT}${DIM}G${OFF}  G.O.R.F."
-	frame " »${DIM}N${OFF}  Nostalgia     868   •${DIM}L${OFF}  Laserdiscs         6  ${ON}${VBAR}${OFF}  ${DOT}${DIM}g${OFF}  Galaga           ${DOT}${DIM}t${OFF}  Time Pilot      ${DOT}${DIM}H${OFF}  Hat Trick"
-	frame "${KEY}${BLUE}TAB${OFF}  Archives   13,003   \e[47m${RED}F9${OFF}  Rob's Picks       96  ${ON}${VBAR}${OFF}  ${DOT}${DIM}h${OFF}  Satan's Hollow   ${DOT}${DIM}u${OFF}  Gyruss          ${DOT}${DIM}J${OFF}  Bomb Jack"
-	frame "\e[51C${ON}${VBAR}${OFF}  ${DOT}${DIM}i${OFF}  Space Invaders   ${DOT}${DIM}v${OFF}  Vanguard        ${DOT}${DIM}K${OFF}  Karate Champ"
-	frame "\x08${ON}\x0eqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu\x0f${OFF}  ${DOT}${DIM}j${OFF}  Joust            ${DOT}${DIM}w${OFF}  Galaxian        ${DOT}${DIM}Q${OFF}  Q*bert"
-	frame " ${DOT}${DIM}U${OFF}  Upgrade Linux       ${DOT}${DIM}Z${OFF}  Toggle boot: ${ON}${STARTUP}${OFF}  ${ON}${VBAR}${OFF}  ${DOT}${DIM}k${OFF}  Kung-Fu Master   ${DOT}${DIM}x${OFF}  Xevious         ${DOT}${DIM}S${OFF}  Space Duel"
-	frame " ${DOT}${DIM}!${OFF}  Power off          \e[47m${RED}F10${OFF}  Help document         ${ON}${VBAR}${OFF}  ${DOT}${DIM}l${OFF}  Lady Bug         ${DOT}${DIM}y${OFF}  10-yard Fight   ${DOT}${DIM}T${OFF}  Tapper"
-	frame " ${DOT}${DIM}@${OFF}  Reboot             \e[1;37;41mESC${OFF}  Exit to Desktop mode  ${ON}${VBAR}${OFF}  ${DOT}${DIM}m${OFF}  Ms. Pac-Man      ${DOT}${DIM}z${OFF}  Berzerk         ${DOT}${DIM}W${OFF}  Wizard of Wor"
+	frame "\e[A\e[50C ${ON}\x0elqqqqqqqqqqqqqqqqqqqqqqu${KEY}\x0eah\x0f \e[1m${BLACK}My \e[22m${RED}A\e[1m${YELLOW}r\e[1m${GREEN}c\e[22m${CYAN}a\e[1m${BLUE}d\e[22m${MAGENTA}e ${KEY}\x0eha${ON}tqqqqqqqqqqqqqqqqqqqqqq "
+	frame "                                                   ${ON}${VBAR}${OFF} ${DOT}${DIM}a${OFF}  Asteroids         ${DOT}${DIM}n${OFF}  Donkey Kong     ${DOT}${DIM}A${OFF}  Astro Blaster"
+	frame " »${DIM}0${OFF}  COIN-OP       140   •${DIM}5${OFF}  Party Games       16  ${ON}${VBAR}${OFF} ${DOT}${DIM}b${OFF}  Bubble Bobble     ${DOT}${DIM}o${OFF}  Jungle King     ${DOT}${DIM}B${OFF}  Black Tiger"
+	frame " »${DIM}1${OFF}  CART          435   •${DIM}6${OFF}  Pinball Sims       6  ${ON}${VBAR}${OFF} ${DOT}${DIM}c${OFF}  Carnival          ${DOT}${DIM}p${OFF}  Moon Patrol     ${DOT}${DIM}C${OFF}  Cyberball"
+	frame " »${DIM}2${OFF}  FLOPPY        160   •${DIM}7${OFF}  RTS / Turn-based  11  ${ON}${VBAR}${OFF} ${DOT}${DIM}d${OFF}  Mr. Do!           ${DOT}${DIM}q${OFF}  Ripoff          ${DOT}${DIM}D${OFF}  Defender"
+	frame " »${DIM}3${OFF}  CD-ROM        105   •${DIM}8${OFF}  Analog Controls   30  ${ON}${VBAR}${OFF} ${DOT}${DIM}e${OFF}  Elevator Action   ${DOT}${DIM}r${OFF}  Robotron 2084   ${DOT}${DIM}F${OFF}  Phoenix"
+	frame " »${DIM}4${OFF}  HANDHELD       90   •${DIM}9${OFF}  Homebrews          5  ${ON}${VBAR}${OFF} ${DOT}${DIM}f${OFF}  Frogger           ${DOT}${DIM}s${OFF}  Spiders         ${DOT}${DIM}G${OFF}  G.O.R.F."
+	frame " »${DIM}N${OFF}  Nostalgia     910   •${DIM}L${OFF}  Laserdiscs         6  ${ON}${VBAR}${OFF} ${DOT}${DIM}g${OFF}  Galaga            ${DOT}${DIM}t${OFF}  Time Pilot      ${DOT}${DIM}H${OFF}  Hat Trick"
+	frame "${KEY}TAB${ON}  ${RED}VE${WHITE}/${BLUE}TO${OFF}      13,005   ${KEY}F9${OFF}  Rob's Picks       95  ${ON}${VBAR}${OFF} ${DOT}${DIM}h${OFF}  Satan's Hollow    ${DOT}${DIM}u${OFF}  Gyruss          ${DOT}${DIM}J${OFF}  Bomb Jack"
+	frame "\e[51C${ON}${VBAR}${OFF} ${DOT}${DIM}i${OFF}  Space Invaders    ${DOT}${DIM}v${OFF}  Vanguard        ${DOT}${DIM}K${OFF}  Karate Champ"
+	frame "\x08${ON}\x0eqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu\x0f${OFF} ${DOT}${DIM}j${OFF}  Joust             ${DOT}${DIM}w${OFF}  Galaxian        ${DOT}${DIM}Q${OFF}  Q*bert"
+	frame " ${DOT}${DIM}U${OFF}  Upgrade Linux       ${DOT}${DIM}Z${OFF}  Toggle boot: ${ON}${STARTUP}${OFF}  ${ON}${VBAR}${OFF} ${DOT}${DIM}k${OFF}  Kung-Fu Master    ${DOT}${DIM}x${OFF}  Xevious         ${DOT}${DIM}S${OFF}  Space Duel"
+	frame " ${DOT}${DIM}!${OFF}  Power off          ${KEY}F10${OFF}  Help document         ${ON}${VBAR}${OFF} ${DOT}${DIM}l${OFF}  Lady Bug          ${DOT}${DIM}y${OFF}  10-yard Fight   ${DOT}${DIM}T${OFF}  Tapper"
+	frame " ${DOT}${DIM}@${OFF}  Reboot             \e[1;37;41mESC${OFF}  Exit to Desktop mode  ${ON}${VBAR}${OFF} ${DOT}${DIM}m${OFF}  Ms. Pac-Man       ${DOT}${DIM}z${OFF}  Berzerk         ${DOT}${DIM}W${OFF}  Wizard of Wor"
 	frame "\e[51C${ON}\x0emqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu${KEY}\x0eah\x0f $(date +'%a %I:%M%P') \x0eha${OFF}${ON}"
 	FOLDER=main
 }
@@ -780,6 +781,7 @@ strategy() {
 	frame "" 2
 	frame "${DOT}${DIM}0${OFF}  0 A.D.              ${DOT}${DIM}A${OFF}  Angband"
 	frame "${DOT}${DIM}d${OFF}  Dank Domain         ${DOT}${DIM}E${OFF}  Empire"
+	frame "${DOT}${DIM} ${OFF}                      ${DOT}${DIM}M${OFF}  Might & Magic"
 	frame "${DOT}${DIM}r${OFF}  Star Raiders        ${DOT}${DIM}R${OFF}  Risk (~6P) or Ultimate (~8P)"
 	frame "${DOT}${DIM}s${OFF}  Stratego    (~2P)   ${DOT}${DIM}S${OFF}  Super Trek"
 	frame "${DOT}${DIM}w${OFF}  Warcraft            ${DOT}${DIM}W${OFF}  Warcraft II"
@@ -787,8 +789,8 @@ strategy() {
 	n=1
 
 	FOLDER=strategy
-	CHOICE=( "" "0" "d" "r" "s" "w" "A" "E" "R" "S" "W" )
-	MENU=( "" "0 A.D." "Dank Domain" "Star Raiders" "Stratego" "Warcraft" "Angband" "Empire" "Risk / Ultimate" "Super Trek" "Warcraft II" )
+	CHOICE=( "" "0" "d" "r" "s" "w" "A" "E" "M" "R" "S" "W" )
+	MENU=( "" "0 A.D." "Dank Domain" "Star Raiders" "Stratego" "Warcraft" "Angband" "Empire" "Might & Magic" "Risk / Ultimate" "Super Trek" "Warcraft II" )
 
 	frame 
 	frame "${OFF}\e[$(( $WIDTH - 16 ))C${KEY}\x0eah\x0f `date +'%a %I:%M%P'` \x0eha\x0f${OFF}\e[2A"
@@ -819,6 +821,9 @@ strategy() {
 		;;
 	E)
 		src empire
+		;;
+	M)
+		src mmb1
 		;;
 	R)
 		src risk
@@ -1291,7 +1296,7 @@ kiosk()
 		ln -sf "themesettings/es-theme-zmax.sys" .emulationstation/es_settings.cfg
  		prior=$( grep 'systems and lists' .emulationstation/themesettings/es-theme-zmax.sys | awk -F'"' '{print $4}' )
  		name="$prior"
-		readarray -t names < <( grep 'systems and lists' .emulationstation/themes/es-theme-zmax/theme.xml | awk -F'>' '{print $1}' | awk -F'=' '{print $3}' | tr -d '"' )
+		readarray -t names < <( grep 'systems and lists' .emulationstation/themes/es-theme-zmax/theme.xml | awk -F'"' '{print $4}' )
 		while [ "$name" = "$prior" ]; do
 			name="${names[$(( RANDOM % ${#names[@]} ))]}"
 			[ "$name" = "tutorial" ] && name="$prior"
@@ -1358,12 +1363,16 @@ play() {
 	BGM="`ls -t $HOME/Music/Background/*.ogg | tail -1`"
 	touch "$BGM"
 	ln -sf "$BGM" $RA/assets/sounds/bgm.ogg 
+	# play!
 	result=0
-	gamemoderun retroarch --config=$RT/retroarch.cfg --log-file=$RT/runtime.log -v "$@" &> /dev/null || result=1
+	retroarch --config=$RT/retroarch.cfg --log-file=$RT/runtime.log -v "$@" &> /dev/null || result=1
 	frame "Your play time: ${DIM}`grep 'Content ran for' $RT/runtime.log | head -1 | awk -F': ' '{print $2}'`"
 	dualsense
 	volume "$MASTER"
-	echo "gamemoderun $(which retroarch) --config=$RT/retroarch.cfg -v \"$1\" $2 $3 \"$4\" < /dev/null &> $RT/rerun.log" > $RT/rerun.sh
+	cat > $RT/rerun.sh <<-EOD
+$(which retroarch) --config=$RT/retroarch.cfg -vv "$1" $2 $3 "$4" < /dev/null &> $RT/rerun.log
+less +G $RT/rerun.log
+EOD
 	chmod +x $RT/rerun.sh
 	return $result
 }
@@ -1537,7 +1546,7 @@ if [ -n "${PHRASE}" ]; then
 	[ -z "${txt2}" ] && txt2="${txt1}"
 	frame "\e[$(( 50 - (${#txt1} / 2) ))C${txt2}"
 else
-	frame "\e[38C${RED}M${DIM}y${OFF} ${RED}A${DIM}wesome${OFF} ${RED}G${DIM}ames${OFF} ${RED}A${DIM}rchive"
+	frame "\e[31C${RED}V${DIM}intage${OFF} ${RED}E${DIM}lectronics${OFF} ${ON}${WHITE}/ ${BLUE}T${DIM}imeless${OFF} ${ON}${BLUE}O${DIM}dyssey"
 fi
 frame
 
@@ -1570,7 +1579,7 @@ CHOICE=( "" "R" 0 1 2 3 4 "N" "TAB" "!" "@" 5 6 7 8 9 "L" "Pi" "HELP" "ESC" "HOM
 MENU=( "" "Rob's quick-pick" \
 	"•${RED}A${YELLOW}r${GREEN}c${CYAN}a${BLUE}d${MAGENTA}e${WHITE}• ${OFF}emporium" \
 	"Cartridge content" "Computer diskettes" "CD-ROM titles" "Handheld hero" "Nostalgic playlist" \
-	"Archives" "Power off" "Re-boot" \
+	"My Awesome Games Archive" "Power off" "Re-boot" \
 	"Let's party!" "Pinball wizard"	"Strategum" "Plug it in" "Homebrew magic" "Interactive animations" \
 	"Bookshelf manuals" "Read me!" "LightDM desktop" "World-wide web" )
 
@@ -1846,7 +1855,8 @@ Z)
 	audio "sounds/level.mp3"
 	;;
 TAB)
-	out "\e[1;31mRed Bull${OFF} and ${DIM}Doritos${OFF} -- time to play!"
+	out "${ON}${RED}V${OFF}intage ${ON}${RED}E${OFF}lectronics ${ON}/ ${BLUE}T${OFF}imeless ${ON}${BLUE}O${OFF}dyssey"
+	frame "${ON}${RED}Red Bull${OFF} and ${DIM}Doritos${OFF} -- time to play!"
 	frame "${ON}${RED}powered${OFF} by ${ON}${BLUE}Retro${CYAN}Arch ${GREEN}kiosk${OFF}"
 	if floppy ; then
 		FONT=$( ls -t $RA/fonts/*.ttf | tail -1 )
@@ -1934,13 +1944,14 @@ attract)
 		retroarch --version
 		volume "6%+"
 		audio "Radio Edit Alpha Team.mp3" &
-		# freshen stuff off my GDrive
+		# get freshened stuff off my GDrive
 		rm $RA/.emulationstation/es_settings.cfg
 		tokens=$(grep 'token = ' $HOME/.config/rclone/rclone.conf | awk -F' = ' '{print $2}' | head -1)
 		sed -i 's|token = .*|token = '$tokens'|' $HOME/.config/rclone/rclone.conf
 		mkdir "$RT/Retro"
 		rclone mount Retro: "$RT/Retro" --read-only --daemon
 		SRC="$RT/Retro/updates"
+		sudo rclone copy --progress --update "$SRC/etc" ":local,links:/etc"
 		rclone copy --progress --update "$SRC/pi" ":local,links:$HOME"
 		chmod +x $HOME/bin/* $HOME/.local/bin/*
 		rclone copy --progress --update "$SRC/retroarch" ":local,links:$RA"
@@ -1954,8 +1965,13 @@ attract)
 		# Raspberry Pi
 		sudo rm -fv /boot/firmware/.bootloader_revision &> /dev/null
 		sudo rpi-eeprom-update -a
+	else
+		out "TTFN"
 	fi
-	out "waiting to reboot -- or press Ctrl-Alt-Delete"
+	frame "" ; sleep 0.5
+	frame "Visit https://github.com/theflyingape/RetroArch for the latest details" ; sleep 0.5
+	frame " ... waiting to reboot, or press Ctrl-Alt-Delete ... " ; sleep 0.5
+	frame "" ; sleep 0.5
 	reset
 	click wait
 	audio "sounds/hone.mp3"

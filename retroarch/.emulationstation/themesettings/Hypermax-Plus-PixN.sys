@@ -17,13 +17,13 @@
 	<bool name="global.retroachievements.hardcore" value="true" />
 	<bool name="global.retroachievements.leaderboards" value="true" />
 	<bool name="global.retroachievements.richpresence" value="true" />
-	<int name="MaxVRAM" value="480" />
+	<int name="MaxVRAM" value="250" />
 	<int name="MusicVolume" value="75" />
 	<int name="ScreenSaverSwapImageTimeout" value="30000" />
 	<int name="ScreenSaverTime" value="240000" />
 	<int name="audio.display_titles_time" value="5" />
 	<int name="recent.sort" value="7" />
-	<string name="CollectionSystemsAuto" value="4players,_action,_adventure,_beatemup,_casino,_educational,_fight,_pinball,_platform,_racedriving,_roleplayings,_shootemup,_shooter,_sports,_strategy,all,favorites,neverplayed,retroachievements" />
+	<string name="CollectionSystemsAuto" value="4players,_adventure,_beatemup,_casino,_educational,_fight,_pinball,_platform,_racedriving,_roleplayings,_shootemup,_shooter,_sports,_strategy,all,favorites,retroachievements" />
 	<string name="GamelistViewStyle" value="video" />
 	<string name="Scraper" value="ArcadeDB" />
 	<string name="ScrapperImageSrc" value="sstitle" />
@@ -33,18 +33,144 @@
 	<string name="ShowFlags" value="auto" />
 	<string name="ShowTags" value="auto" />
 	<string name="SortSystems" value="releaseDate" />
-	<string name="StartupSystem" value="all" />
+	<string name="StartupSystem" value="retroachievements" />
 	<string name="ThemeRegionName" value="us" />
 	<string name="ThemeSet" value="Hypermax-Plus-PixN" />
 	<string name="audio.volume" value="60" />
-	<string name="global.netplay.nickname" value="theflyingape" />
+	<string name="global.netplay.nickname" value="MAGA Pi Punk" />
 	<string name="global.netplay.port" value="55435" />
-	<string name="global.retroachievements.password" value="password" />
-	<string name="global.retroachievements.token" value="" />
-	<string name="global.retroachievements.username" value="new" />
+	<string name="global.retroachievements.password" value="pimagatrial" />
+	<string name="global.retroachievements.token" value="lJxkgTouN4boYOlf" />
+	<string name="global.retroachievements.username" value="magapi" />
 	<string name="global.savestates" value="2" />
 	<string name="global.smooth" value="1" />
 	<string name="global.video_driver" value="vulkan" />
+	<string name="mame[&quot;10yard.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;10yard.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;asteroid.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;asteroid.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;berzerk.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;berzerk.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;blktiger.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;blktiger.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;btime.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;btime.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;btoads.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;btoads.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;bublbobl.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;bublbobl.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;contra.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;contra.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;defender.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;defender.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;dkong.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;dkong.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;dmnfrnt.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;dmnfrnt.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;docastle.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;docastle.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;dstlk.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;dstlk.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;elevator.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;elevator.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;frogger.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;frogger.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;galaga.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;galaga.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;galaxian.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;galaxian.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;ghouls.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;ghouls.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;gladiatr.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;gladiatr.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;gng.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;gng.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;gradius2.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;gradius2.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;gunbird2.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;gunbird2.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;gyruss.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;gyruss.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;hustle.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;hustle.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;invaders.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;invaders.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;joust.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;joust.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;kchampvs.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;kchampvs.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;ladybug.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;ladybug.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;mappy.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;mappy.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;martmast.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;martmast.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;mk.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;mk.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;mk2.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;mk2.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;mpatrol.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;mpatrol.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;mrdo.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;mrdo.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;mspacman.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;mspacman.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;nbbatman.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;nbbatman.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;neodrift.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;neodrift.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;nibbler.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;nibbler.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;omegrace.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;omegrace.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;outfxies.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;outfxies.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;pacman.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;pacman.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;pengo.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;pengo.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;phoenix.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;phoenix.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;popeye.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;popeye.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;qbert.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;qbert.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;raiden.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;raiden.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;raidendx.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;raidendx.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;rmpgwt.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;rmpgwt.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;rthunder.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;rthunder.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;rushatck.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;rushatck.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;rygar.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;rygar.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;salmndr2.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;salmndr2.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;seawolf.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;seawolf.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;seawolf2.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;seawolf2.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;simpbowl.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;simpbowl.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;spiders.zip&quot;].core" value="mame" />
+	<string name="mame[&quot;spiders.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;spnchout.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;spnchout.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;ssriders.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;ssriders.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;tapper.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;tapper.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;tempest.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;tempest.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;timeplt.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;timeplt.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;vanguard.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;vanguard.zip&quot;].emulator" value="libretro" />
+	<string name="mame[&quot;xmen.zip&quot;].core" value="fbneo" />
+	<string name="mame[&quot;xmen.zip&quot;].emulator" value="libretro" />
 	<string name="subset.Menu" value="Menu 03" />
 	<string name="subset.animatedInfobar" value="no" />
 	<string name="subset.blurfx" value="no" />
