@@ -1,6 +1,6 @@
 # ⛔ 🪙 → 🖱️ ⌨️ 🎮 → RetroArch → 🕹️ 🛸 👾 📺
 
-**NOTE**: _The_ August 2026 _RetroArch boot image was published by_ [ArcadePunks](https://www.arcadepunks.com/maga-the-ultimate-raspberry-pi-retroarch-build-nearly-180gb-of-retro-gaming-computers-arcade-emulationstation-more/). If you liked that one, here you will find more of that style and approach curated for the Raspberry Pi platform.
+**NOTE**: _The_ November 2026 _RetroArch boot image was published by_ [ArcadePunks](https://www.arcadepunks.com/ve-to-robert-hursts-raspberry-pi-4-and-5-retroarch-image-returns-with-13000-titles/). If you liked that one, here you will find more of that style and approach curated for the Raspberry Pi platform.
 
 ## Curated Content
 
