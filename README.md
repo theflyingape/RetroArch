@@ -10,3 +10,4 @@ All updated content, configurations, documentation, and media is directly access
 
  - [HELP](https://github.com/theflyingape/RetroArch/blob/main/Documents/HELP.pdf)
  - [README](https://github.com/theflyingape/RetroArch/blob/main/Documents/README.pdf)
+ - [Controls](https://github.com/theflyingape/RetroArch/blob/main/Documents/Controls%20Explained.pdf) (comic style)
