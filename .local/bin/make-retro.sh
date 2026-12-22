@@ -22,8 +22,8 @@ if [ "$1" = "deps" ]; then
 	#	libxcb1-dev libxml2-dev libzstd-dev lzma-dev qtbase5-dev vc-dev yasm zlib1g-dev
 	sudo apt install libasound2-dev libass-dev libavcodec-dev \
 		libavfilter-dev libavformat-dev libavutil-dev libcec-dev libdrm* libflac-dev \
-		libhidapi-dev libpipewire-0.3-dev libsixel-dev libsystemd-dev \
-		libx264-dev libx265-dev
+		libgpiod-dev libhidapi-dev libpipewire-0.3-dev libsixel-dev libsystemd-dev \
+		libx264-dev libx265-dev libxtst-dev
 	# SDL
 	sudo apt install libsdl-image1.2-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
 		libsdl2-net-dev libsdl2-ttf-dev spirv-tools
@@ -49,8 +49,8 @@ if [ "$1" = "deps" ]; then
 		mame* moria mplayer-gui mpv nestopia neverball neverputt pysol* stella timidity \
 		vice vlc widelands
 	# more toys
-	sudo apt install btop cc65 cc65-doc clinfo dialog dstat fastfetch fbi flatpak gamemode jq \
-		lastlog2 libxml2-utils mc rclone socat tmux wtype xq zenity
+	sudo apt install btop cc65 cc65-doc clinfo dialog drm-info dstat fastfetch fbi flatpak \
+		gamemode jq lastlog2 libdrm-tests libxml2-utils mc rclone socat tmux wtype xq zenity
 
 	sudo apt update && sudo apt upgrade
 	sudo rpi-eeprom-update -a
@@ -69,7 +69,7 @@ echo " 3) Atari 800           13) NES            23) Atari 2600 (new)"
 echo " 4) SNES (Pi 5)         14) N64            24) Commodore 8-bit"
 echo " 5) Game Boy + Color    15) SuperGrafX     25) Sharp X68000"
 echo " 6) Game Boy Advance    16) Neo Geo CD     26) Super Project"
-echo " 7) GameCube            17) 3DO            "
+echo " 7) GameCube            17) 3DO            27) Virtual Pinball X"
 echo " 8) FBNeo (Light)       18) PlayStation    "
 echo " 9) Dreamcast           19) PSP            "
 echo "10) Genesis             20) Amiga          "
@@ -104,41 +104,41 @@ if git pull ; then
 	fi
 
 	if [ "$yn" = "y" ]; then
-	make clean
-#		--enable-dynamic_egl \
-	CFLAGS='-O2 -march=armv8-a -mcpu=cortex-a72 -mtune=cortex-a72' \
-	CXXFLAGS="${CFLAGS}" \
-	./configure --prefix="${HOME}/.local" \
-		--disable-floathard --disable-neon --disable-rewind \
-		--disable-caca --disable-cheats --disable-langextra \
-		--disable-dispmanx --disable-opengl1 --disable-sdl --disable-sdl2 \
-		--disable-libusb --disable-parport --disable-roar --disable-winrawinput \
-		--disable-d3d9 --disable-dinput --disable-dsound --disable-rsound \
-		--disable-jack --disable-mpv --disable-oss --disable-tinyalsa \
-		--disable-vg --disable-x11 --disable-xshm --disable-xvideo \
-		--disable-v4l2 --disable-videoprocessor \
-		--enable-cheevos --enable-command --enable-lua --enable-networking \
-		--enable-materialui --enable-ozone --enable-rgui --enable-xmb \
-		--enable-kms --enable-opengl --enable-qt --enable-sixel --enable-wayland \
-		--enable-opengles --enable-opengles3 --enable-opengles3_1 --enable-opengles3_2 \
-		--enable-opengl_core --enable-sdl3 --enable-vulkan --enable-vulkan_display \
-		--enable-alsa --enable-bluetooth --enable-ffmpeg --enable-webmplayer \
-		--enable-crtswitchres --enable-networkgamepad --enable-pipewire --enable-pulse \
-		--enable-dbus --enable-hid --enable-rpiled --enable-udev \
-		--enable-ssl --enable-systemd --enable-wifi \
-		--enable-threads --enable-thread_storage --enable-zlib \
-	|| exit
+		make clean
+	#		--enable-dynamic_egl \
+		CFLAGS='-O2 -march=armv8-a -mcpu=cortex-a72 -mtune=cortex-a72' \
+		CXXFLAGS="${CFLAGS}" \
+		./configure --prefix="${HOME}/.local" \
+			--disable-floathard --disable-neon --disable-rewind \
+			--disable-caca --disable-cheats --disable-langextra \
+			--disable-dispmanx --disable-opengl1 --disable-sdl --disable-sdl2 \
+			--disable-libusb --disable-parport --disable-roar --disable-winrawinput \
+			--disable-d3d9 --disable-dinput --disable-dsound --disable-rsound \
+			--disable-jack --disable-mpv --disable-oss --disable-tinyalsa \
+			--disable-vg --disable-x11 --disable-xshm --disable-xvideo \
+			--disable-v4l2 --disable-videoprocessor \
+			--enable-cheevos --enable-command --enable-lua --enable-networking \
+			--enable-materialui --enable-ozone --enable-pix16 --enable-rgui --enable-xmb \
+			--enable-kms --enable-opengl --enable-qt --enable-sixel --enable-wayland \
+			--enable-opengles --enable-opengles3 --enable-opengles3_1 --enable-opengles3_2 \
+			--enable-opengl_core --enable-sdl3 --enable-vulkan --enable-vulkan_display \
+			--enable-alsa --enable-bluetooth --enable-ffmpeg --enable-webmplayer \
+			--enable-crtswitchres --enable-networkgamepad --enable-pipewire --enable-pulse \
+			--enable-dbus --enable-hid --enable-rpiled --enable-udev \
+			--enable-ssl --enable-systemd --enable-wifi \
+			--enable-threads --enable-thread_storage --enable-zlib \
+		|| exit
 
-	if time make -j4 ; then
-		KEEP=$( /retroarch/bin/retroarch --version | grep ^Version | awk -F'(' '{ print $2 }' | awk '{ print $2 }' | tr -d ')' )
-		mv -v /retroarch/bin/retroarch "/retroarch/bin/older/retroarch-${KEEP}"
-		make install
-		mv -v ~/.local/bin/retroarch* /retroarch/bin/
-		strip /retroarch/bin/retroarch
-		find /retroarch/bin -mtime +6 -name "retroarch-*" -exec rm -fv {} \;
-		gio trash ~/.local/share/applications/com.libretro.RetroArch.desktop \
-		|| rm -fv ~/.local/share/applications/com.libretro.RetroArch.desktop
-	fi
+		if time make -j4 ; then
+			KEEP=$( /retroarch/bin/retroarch --version | grep ^Version | awk -F'(' '{ print $2 }' | awk '{ print $2 }' | tr -d ')' )
+			mv -v /retroarch/bin/retroarch "/retroarch/bin/older/retroarch-${KEEP}"
+			make install
+			mv -v ~/.local/bin/retroarch* /retroarch/bin/
+			strip /retroarch/bin/retroarch
+			find /retroarch/bin -mtime +6 -name "retroarch-*" -exec rm -fv {} \;
+			gio trash ~/.local/share/applications/com.libretro.RetroArch.desktop \
+			|| rm -fv ~/.local/share/applications/com.libretro.RetroArch.desktop
+		fi
 	fi
 fi
 	;;
@@ -160,6 +160,7 @@ if git pull ; then
 	read yn
 
 	if [ "$yn" = "y" ]; then
+		#issue 2265:
 		#micro build/batocera-emulationstation/es-core/src/Settings.cpp
 		#cmake -DUSE_MESA_GLES=On -DGLES3=On -DENABLE_PULSE=On -DDISABLE_KODI=On . &> cmake.log
 		cmake -DBATOCERA=OFF -DCHEEVOS_DEV_LOGIN="z=magapi&y=n4OBTnalzxDECIVXNU8LS1mijqJpSqmj" -DGLES3=On -DENABLE_PULSE=On -DDISABLE_KODI=On . &> cmake.log
@@ -561,6 +562,22 @@ if [ "$yn" = "y" ]; then
 	cd dist/unix
 	find . -name '*.so' -exec du -b {} /retroarch/cores/{} \; 2> /dev/null | less
 	echo "copy/test any new core made here from $PWD -> /retroarch/cores"
+fi
+	;;
+27)
+[ -d vpinball ] || git clone https://github.com/vpinball/vpinball
+cd vpinball
+
+if git pull ; then
+	ls -lh /VPinballX/VPinballX_BGFX
+	echo -n "Rebuild Virtual Pinball X? "
+	read yn
+
+	if [ "$yn" = "y" ]; then
+		platforms/linux-aarch64/external.sh
+		time cmake -DBUILD_RPI=ON -DCMAKE_BUILD_TYPE=Release -B build
+		time cmake --build build -- -j$(nproc)
+	fi
 fi
 	;;
 *)
