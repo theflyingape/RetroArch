@@ -29,8 +29,6 @@
 	<int name="recent.sort" value="7" />
 	<string name="CollectionSystemsAuto" value="4players,_adventure,_beatemup,_casino,_educational,_fight,_pinball,_platform,_racedriving,_roleplayings,_shootemup,_shooter,_sports,_strategy,all,favorites,retroachievements" />
 	<string name="GamelistViewStyle" value="Content" />
-	<string name="Scraper" value="IGDB" />
-	<string name="ScrapperLogoSrc" value="" />
 	<string name="ScreenSaverBehavior" value="random video" />
 	<string name="ScreenSaverDecorations" value="random" />
 	<string name="ScreenSaverGameInfo" value="start &amp; end" />

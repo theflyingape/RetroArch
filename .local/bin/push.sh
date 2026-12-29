@@ -2,6 +2,8 @@
 #
 # save an incremental update offline to the workstation
 # 
+cp -pv /retroarch/bin/emulationstation /retroarch/bin/save/
+cp -pv /retroarch/bin/retroarch* /retroarch/bin/save/
 rm -fv /retroarch/bin/older/*
 rm -fv /retroarch/.emulationstation/.mypy_cache
 rm -fv /retroarch/.emulationstation/*.log
@@ -25,7 +27,9 @@ done
 shopt -s expand_aliases extglob
 alias rsync='rsync -ai --delete --exclude=build --exclude=Bookshelf --exclude=Content --info=BACKUP,COPY,DEL,NAME1'
 # server
-target="theflyingape@beelink:BIG/trixie"
+#ip=$( dig +short beelink )
+ip=$( dig +short beelink )
+target="theflyingape@${ip}:BIG/trixie"
 rsync --exclude=.cache --exclude=.dbus --exclude=.npm --exclude=.vscode \
 	--exclude=Music --exclude=Videos \
 	~/ $target/pi/

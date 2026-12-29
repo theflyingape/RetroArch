@@ -1,0 +1,7 @@
+# pix16: set from the arrange window; safe to edit.
+Ageless = Casio - PV-1000
+C64 = Commodore - 64
+C64 Home Computer = Commodore - 128
+C64 Replay = Commodore - 64 (PP)
+Atari - 800 = Atari - 8-bit Family
+Museum = Sharp - X68000

@@ -1,0 +1,6 @@
+# pix16: set from the arrange window; safe to edit.
+Commodore - VIC-20 = VIC-20
+Commodore - Plus-4 = Plus-4
+C64 Home Computer = C64 Home
+Sony - PlayStation Portable = PSP
+Sony - PlayStation 2 = PS2

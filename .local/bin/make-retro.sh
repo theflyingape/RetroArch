@@ -90,7 +90,7 @@ cd RetroArch
 
 if git pull ; then
 	#cp -v ~/Documents/led_sys_linux.c led/drivers/
-	sed -i 's|\| VK_IMAGE_USAGE_SAMPLED_BIT;|;|' gfx/common/vulkan_common.c
+	#sed -i 's|\| VK_IMAGE_USAGE_SAMPLED_BIT;|;|' gfx/common/vulkan_common.c
 
 	echo -n "Rebuild RetroArch? "
 	read yn
@@ -125,17 +125,17 @@ if git pull ; then
 			--enable-alsa --enable-bluetooth --enable-ffmpeg --enable-webmplayer \
 			--enable-crtswitchres --enable-networkgamepad --enable-pipewire --enable-pulse \
 			--enable-dbus --enable-hid --enable-rpiled --enable-udev \
-			--enable-ssl --enable-systemd --enable-wifi \
+			--enable-record_vulkan --enable-shaderpipeline --enable-ssl --enable-systemd --enable-wifi \
 			--enable-threads --enable-thread_storage --enable-zlib \
 		|| exit
 
 		if time make -j4 ; then
-			KEEP=$( /retroarch/bin/retroarch --version | grep ^Version | awk -F'(' '{ print $2 }' | awk '{ print $2 }' | tr -d ')' )
-			mv -v /retroarch/bin/retroarch "/retroarch/bin/older/retroarch-${KEEP}"
+			COMMIT=$( ./retroarch --version | grep ^Version | awk -F'(' '{ print $2 }' | awk '{ print $2 }' | tr -d ')' )
 			make install
-			mv -v ~/.local/bin/retroarch* /retroarch/bin/
-			strip /retroarch/bin/retroarch
-			find /retroarch/bin -mtime +6 -name "retroarch-*" -exec rm -fv {} \;
+			mv -v ~/.local/bin/retroarch-cg2glsl /retroarch/bin/
+			mv -v ~/.local/bin/retroarch "/retroarch/bin/older/retroarch-${COMMIT}"
+			strip -o /retroarch/bin/retroarch "/retroarch/bin/older/retroarch-${COMMIT}"
+			find /retroarch/bin -mtime +5 -name "retroarch-*" -exec rm -fv {} \;
 			gio trash ~/.local/share/applications/com.libretro.RetroArch.desktop \
 			|| rm -fv ~/.local/share/applications/com.libretro.RetroArch.desktop
 		fi
@@ -161,7 +161,7 @@ if git pull ; then
 
 	if [ "$yn" = "y" ]; then
 		#issue 2265:
-		#micro build/batocera-emulationstation/es-core/src/Settings.cpp
+		#micro ~/build/batocera-emulationstation/es-core/src/Settings.cpp
 		#cmake -DUSE_MESA_GLES=On -DGLES3=On -DENABLE_PULSE=On -DDISABLE_KODI=On . &> cmake.log
 		cmake -DBATOCERA=OFF -DCHEEVOS_DEV_LOGIN="z=magapi&y=n4OBTnalzxDECIVXNU8LS1mijqJpSqmj" -DGLES3=On -DENABLE_PULSE=On -DDISABLE_KODI=On . &> cmake.log
 		if time make -j4 ; then

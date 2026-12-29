@@ -10,7 +10,6 @@
 	<bool name="ShowManualIcon" value="true" />
 	<bool name="ShowSaveStates" value="true" />
 	<bool name="StopMusicOnScreenSaver" value="false" />
-	<bool name="TTS" value="true" />
 	<bool name="VideoAudio" value="false" />
 	<bool name="VideoLowersMusic" value="false" />
 	<bool name="global.netplay" value="true" />
@@ -20,14 +19,13 @@
 	<bool name="global.retroachievements.hardcore" value="true" />
 	<bool name="global.retroachievements.leaderboards" value="true" />
 	<bool name="global.retroachievements.richpresence" value="true" />
-	<int name="MaxVRAM" value="250" />
 	<int name="MusicVolume" value="60" />
 	<int name="ScreenSaverSwapImageTimeout" value="30000" />
 	<int name="ScreenSaverTime" value="240000" />
 	<int name="audio.display_titles_time" value="5" />
 	<int name="recent.sort" value="7" />
 	<string name="CollectionSystemsAuto" value="4players,_adventure,_beatemup,_casino,_educational,_fight,_pinball,_platform,_racedriving,_roleplayings,_shootemup,_shooter,_sports,_strategy,favorites,recent,retroachievements" />
-	<string name="GamelistViewStyle" value="ps4Style" />
+	<string name="GamelistViewStyle" value="detailed" />
 	<string name="ScrapperImageSrc" value="sstitle" />
 	<string name="ScreenSaverBehavior" value="random video" />
 	<string name="ScreenSaverDecorations" value="random" />
@@ -50,7 +48,6 @@
 	<string name="global.retroachievements.password" value="pimagatrial" />
 	<string name="global.retroachievements.token" value="lJxkgTouN4boYOlf" />
 	<string name="global.retroachievements.username" value="magapi" />
-	<string name="global.retroachievements.webapikey" value="pxu0FeZdtRBb9SNX587ILRYmT4rRCFtW" />
 	<string name="global.savestates" value="2" />
 	<string name="global.video_driver" value="vulkan" />
 	<string name="mame[&quot;10yard.zip&quot;].core" value="mame" />
@@ -85,9 +82,10 @@
 	<string name="subset.secondary_colorset" value="yellow" />
 	<string name="subset.showlogo" value="disabled" />
 	<string name="subset.top-info" value="no-numbers" />
-	<string name="subset.video-gamelist-delay" value="2" />
+	<string name="subset.video-gamelist-delay" value="3" />
 	<string name="subset.video-system" value="small-screen" />
 	<string name="subset.videoboxes" value="yes" />
+	<string name="subset.videosnap-audio" value="false" />
 	<string name="subset.videotiles" value="no" />
 	<string name="updates.type" value="stable" />
 </config>

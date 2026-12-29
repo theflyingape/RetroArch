@@ -82,8 +82,6 @@ if ! pidof -q lightdm ; then
 	sleep 2
 fi
 
-which retroarch 2> /dev/null || export PATH=$RA/bin:$PATH
-
 trap "chvt 5; sleep 1.5; exit" 1 3 15
 
 [ -f $RA/assets/sounds/BGM.wav ] && rm $RA/assets/sounds/BGM.wav
@@ -558,12 +556,12 @@ laserdiscs() {
 	LABEL=( "" "Astron Belt" "Cliff Hanger" "Dragon's Lair" "Dragon's Lair II: Time Warp" "Space Ace" "Super Don Quixote" )
 	ROM=( "" "astron" "cliff" "dle21" "lair2" "sae" "sdq" )
 	INFO=( "" \
-		"You fly through the universe battling alien ships to make your way to fight the main\n${LPAD}Alien Battle Cruiser. Along the way, you fly across alien planets, through tunnels,\t\t\t   ${RPAD}\n${LPAD}through trenches, and get involved in a few astro-dogfights with enemy space fighters.\t\t\t   ${RPAD}" \
-		"Cliff is on a mission to save Clarissa from being forced to marry the evil Count Draco.\n${LPAD}The game consists of animated scenes, during which the player has to press direction buttons\t\t   ${RPAD}\n${LPAD}or the sword button in the right moment to trigger the next segment of the movie.\t\t\t\t   ${RPAD}\n${LPAD}The anime video used in the game are scenes from the Lupin III anime movies, mainly scenes\t\t\t   ${RPAD}\n${LPAD}from The Castle of Cagliostro and the Mystery of Mamo animated movies.\t\t\t\t\t   ${RPAD}" \
-		"Originally released in the arcades as a laserdisc game, Dragon's Lair is an interactive\n${LPAD}cartoon movie. Players control Dirk the Daring as he struggles his way through a dungeon\t\t\t   ${RPAD}\n${LPAD}to fight Singe, the Dragon, and rescue the beautiful Princess Daphne.\t\t\t\t\t   ${RPAD}\n${LPAD}The game consists of animated scenes, during which the player has to press direction buttons\t\t   ${RPAD}\n${LPAD}or the sword button in the right moment to trigger the next segment of the movie.\t\t\t\t   ${RPAD}" \
-		"Princess Daphne has been spirited away to a wrinkle in time by the Evil Wizard Mordroc\n${LPAD}who plans to force her into marriage. Only you, Dirk the Daring, can save her.\t\t\t\t   ${RPAD}\n${LPAD}Transported by a bumbling old time machine, you begin the rescue mission.\t\t\t\t\t   ${RPAD}\n${LPAD}But you must hurry, for once the Casket of Doom has opened, Mordroc will place the\t\t\t\t   ${RPAD}\n${LPAD}Death Ring upon Daphne's finger in marriage and she will be lost forever in the\t\t\t\t   ${RPAD}\n${LPAD}Time Warp!\e[97C   ${RPAD}" \
-		"Space Ace was unveiled in October 19${ON}83${OFF}, just four months after the Dragon's Lair game,\n${LPAD}then released in Spring 19${ON}84${OFF}, and like its predecessor featured film-quality\t\t\t\t   ${RPAD}\n${LPAD}animation played back from a laserdisc.\e[68C   ${RPAD}" \
-		"The idea for this game comes from the stories about Don Quixote, the legendary Spanish knight.\n${LPAD}In this game, the character looks very young and does not have a mustache. Also, he has a\t\t\t   ${RPAD}\n${LPAD}sword for a weapon and his faithful sidekick Sancho Panza follows him around although\t\t\t   ${RPAD}\n${LPAD}he does nothing (like ${ON}Jon${OFF}) to assist the hero (${ON}Randy${OFF}). An assortment of mythical creatures\t\t\t   ${RPAD}\n${LPAD}including demons, dragons, skeletons and so on are encountered throughout the game.\t\t\t   ${RPAD}\n${LPAD}The game ends when Don Quixote kills the evil witch and rescues Isabella.\t\t\t\t\t   ${RPAD}")
+		"You fly through the universe battling alien ships to make your way to fight the main\n${LPAD}Alien Battle Cruiser. Along the way, you fly across alien planets, through tunnels,\t\t\t\t    ${RPAD}\n${LPAD}through trenches, and get involved in a few astro-dogfights with enemy space fighters.\t\t\t    ${RPAD}" \
+		"Cliff is on a mission to save Clarissa from being forced to marry the evil Count Draco.\n${LPAD}The game consists of animated scenes, during which the player has to press direction buttons\t\t    ${RPAD}\n${LPAD}or the sword button in the right moment to trigger the next segment of the movie.\t\t\t\t    ${RPAD}\n${LPAD}The anime video used in the game are scenes from the Lupin III anime movies, mainly scenes\t\t\t    ${RPAD}\n${LPAD}from The Castle of Cagliostro and the Mystery of Mamo animated movies.\t\t\t\t\t    ${RPAD}" \
+		"Originally released in the arcades as a laserdisc game, Dragon's Lair is an interactive\n${LPAD}cartoon movie. Players control Dirk the Daring as he struggles his way through a dungeon\t\t\t    ${RPAD}\n${LPAD}to fight Singe, the Dragon, and rescue the beautiful Princess Daphne.\t\t\t\t\t    ${RPAD}\n${LPAD}The game consists of animated scenes, during which the player has to press direction buttons\t\t    ${RPAD}\n${LPAD}or the sword button in the right moment to trigger the next segment of the movie.\t\t\t\t    ${RPAD}" \
+		"Princess Daphne has been spirited away to a wrinkle in time by the Evil Wizard Mordroc\n${LPAD}who plans to force her into marriage. Only you, Dirk the Daring, can save her.\t\t\t\t    ${RPAD}\n${LPAD}Transported by a bumbling old time machine, you begin the rescue mission.\t\t\t\t\t    ${RPAD}\n${LPAD}But you must hurry, for once the Casket of Doom has opened, Mordroc will place the\t\t\t\t    ${RPAD}\n${LPAD}Death Ring upon Daphne's finger in marriage and she will be lost forever in the\t\t\t\t    ${RPAD}\n${LPAD}Time Warp!\e[101C ${RPAD}" \
+		"Space Ace was unveiled in October 19${ON}83${OFF}, just four months after the Dragon's Lair game,\n${LPAD}then released in Spring 19${ON}84${OFF}, and like its predecessor featured film-quality\t\t\t\t    ${RPAD}\n${LPAD}animation played back from a laserdisc.\e[72C ${RPAD}" \
+		"The idea for this game comes from the stories about Don Quixote, the legendary Spanish knight.\n${LPAD}In this game, the character looks very young and does not have a mustache. Also, he has a\t\t\t    ${RPAD}\n${LPAD}sword for a weapon and his faithful sidekick Sancho Panza follows him around although\t\t\t    ${RPAD}\n${LPAD}he does nothing (like ${ON}Jon${OFF}) to assist the hero (${ON}Randy${OFF}). An assortment of mythical creatures\t\t\t    ${RPAD}\n${LPAD}including demons, dragons, skeletons and so on are encountered throughout the game.\t\t\t\t    ${RPAD}\n${LPAD}The game ends when Don Quixote kills the evil witch and rescues Isabella.\t\t\t\t\t    ${RPAD}")
 	i=0
 	disc=
 
@@ -625,12 +623,12 @@ main() {
 	frame "\e[A\e[50C ${ON}\x0elqqqqqqqqqqqqqqqqqqqqqqu${KEY}\x0eah\x0f \e[1m${BLACK}My \e[22m${RED}A\e[1m${YELLOW}r\e[1m${GREEN}c\e[22m${CYAN}a\e[1m${BLUE}d\e[22m${MAGENTA}e ${KEY}\x0eha${ON}tqqqqqqqqqqqqqqqqqqqqqq "
 	frame "                                                   ${ON}${VBAR}${OFF} ${DOT}${DIM}a${OFF}  Asteroids         ${DOT}${DIM}n${OFF}  Donkey Kong     ${DOT}${DIM}A${OFF}  Astro Blaster"
 	frame " »${DIM}0${OFF}  COIN-OP       140   •${DIM}5${OFF}  Party Games       16  ${ON}${VBAR}${OFF} ${DOT}${DIM}b${OFF}  Bubble Bobble     ${DOT}${DIM}o${OFF}  Jungle King     ${DOT}${DIM}B${OFF}  Black Tiger"
-	frame " »${DIM}1${OFF}  CART          435   •${DIM}6${OFF}  Pinball Sims       6  ${ON}${VBAR}${OFF} ${DOT}${DIM}c${OFF}  Carnival          ${DOT}${DIM}p${OFF}  Moon Patrol     ${DOT}${DIM}C${OFF}  Cyberball"
+	frame " »${DIM}1${OFF}  CART          435   •${DIM}6${OFF}  Pinball Sims       7  ${ON}${VBAR}${OFF} ${DOT}${DIM}c${OFF}  Carnival          ${DOT}${DIM}p${OFF}  Moon Patrol     ${DOT}${DIM}C${OFF}  Cyberball"
 	frame " »${DIM}2${OFF}  FLOPPY        160   •${DIM}7${OFF}  RTS / Turn-based  11  ${ON}${VBAR}${OFF} ${DOT}${DIM}d${OFF}  Mr. Do!           ${DOT}${DIM}q${OFF}  Ripoff          ${DOT}${DIM}D${OFF}  Defender"
-	frame " »${DIM}3${OFF}  CD-ROM        105   •${DIM}8${OFF}  Analog Controls   30  ${ON}${VBAR}${OFF} ${DOT}${DIM}e${OFF}  Elevator Action   ${DOT}${DIM}r${OFF}  Robotron 2084   ${DOT}${DIM}F${OFF}  Phoenix"
+	frame " »${DIM}3${OFF}  CD-ROM        107   •${DIM}8${OFF}  Analog Controls   30  ${ON}${VBAR}${OFF} ${DOT}${DIM}e${OFF}  Elevator Action   ${DOT}${DIM}r${OFF}  Robotron 2084   ${DOT}${DIM}F${OFF}  Phoenix"
 	frame " »${DIM}4${OFF}  HANDHELD       90   •${DIM}9${OFF}  Homebrews          5  ${ON}${VBAR}${OFF} ${DOT}${DIM}f${OFF}  Frogger           ${DOT}${DIM}s${OFF}  Spiders         ${DOT}${DIM}G${OFF}  G.O.R.F."
-	frame " »${DIM}N${OFF}  Nostalgia     910   •${DIM}L${OFF}  Laserdiscs         6  ${ON}${VBAR}${OFF} ${DOT}${DIM}g${OFF}  Galaga            ${DOT}${DIM}t${OFF}  Time Pilot      ${DOT}${DIM}H${OFF}  Hat Trick"
-	frame "${KEY}TAB${ON}  ${RED}VE${WHITE}/${BLUE}TO${OFF}      13,005   ${KEY}F9${OFF}  Rob's Picks       95  ${ON}${VBAR}${OFF} ${DOT}${DIM}h${OFF}  Satan's Hollow    ${DOT}${DIM}u${OFF}  Gyruss          ${DOT}${DIM}J${OFF}  Bomb Jack"
+	frame " »${DIM}N${OFF}  Nostalgia     920   •${DIM}L${OFF}  Laserdiscs         6  ${ON}${VBAR}${OFF} ${DOT}${DIM}g${OFF}  Galaga            ${DOT}${DIM}t${OFF}  Time Pilot      ${DOT}${DIM}H${OFF}  Hat Trick"
+	frame "${KEY}TAB${ON}  ${RED}VE${WHITE}/${BLUE}TO${OFF}      13,014   ${KEY}F9${OFF}  Rob's Picks       95  ${ON}${VBAR}${OFF} ${DOT}${DIM}h${OFF}  Satan's Hollow    ${DOT}${DIM}u${OFF}  Gyruss          ${DOT}${DIM}J${OFF}  Bomb Jack"
 	frame "\e[51C${ON}${VBAR}${OFF} ${DOT}${DIM}i${OFF}  Space Invaders    ${DOT}${DIM}v${OFF}  Vanguard        ${DOT}${DIM}K${OFF}  Karate Champ"
 	frame "\x08${ON}\x0eqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu\x0f${OFF} ${DOT}${DIM}j${OFF}  Joust             ${DOT}${DIM}w${OFF}  Galaxian        ${DOT}${DIM}Q${OFF}  Q*bert"
 	frame " ${DOT}${DIM}U${OFF}  Upgrade Linux       ${DOT}${DIM}Z${OFF}  Toggle boot: ${ON}${STARTUP}${OFF}  ${ON}${VBAR}${OFF} ${DOT}${DIM}k${OFF}  Kung-Fu Master    ${DOT}${DIM}x${OFF}  Xevious         ${DOT}${DIM}S${OFF}  Space Duel"
@@ -732,14 +730,15 @@ pinball() {
 	frame "${DOT}${DIM}d${OFF}  Devil's Crush    (~2P)"
 	frame "${DOT}${DIM}e${OFF}  Extreme Pinball  (~4P)"
 	frame "${DOT}${DIM}f${OFF}  Fantasies        (~8P)"
+	frame "${DOT}${DIM}m${OFF}  Miss-O            (1P)"
 	frame "${DOT}${DIM}t${OFF}  True Pinball     (~2P)"
 	frame "${DOT}${DIM}v${OFF}  Video Pinball    (~2P)"
 	frame 
 	n=1
 
 	FOLDER=pinball
-	CHOICE=( "" "a" "d" "e" "f" "t" "v" )
-	MENU=( "" "Pinball Action" "Devil's Crush" "Extreme Pinball" "Pinball Fantasies" "True Pinball" "Video Pinball" )
+	CHOICE=( "" "a" "d" "e" "f" "m" "t" "v" )
+	MENU=( "" "Pinball Action" "Devil's Crush" "Extreme Pinball" "Pinball Fantasies" "Miss-O" "True Pinball" "Video Pinball" )
 
 	frame 
 	frame "${OFF}\e[$(( $WIDTH - 16 ))C${KEY}\x0eah\x0f `date +'%a %I:%M%P'` \x0eha\x0f${OFF}\e[2A"
@@ -761,6 +760,9 @@ pinball() {
 		;;
 	f)
 		src pballf
+		;;
+	m)
+		src miss-o
 		;;
 	t)
 		src truepball
@@ -1067,7 +1069,7 @@ prompt() {
 	frame "$label${SC}${DIM}${!val} ${OFF}${RIGHT}${ON} ${MENU[${!sub}]}" 1
 	click
 	if [ -z "${NETWORK}" ]; then
-		out -n "\r\e[${NETSTAT}C${OFF}   «${ON}«${KEY}${RED} network ${ON}»${OFF}»"
+		out -n "\r\e[${NETSTAT}C${OFF}   «${ON}« try ${KEY}${RED} F7 ${ON} »${OFF}»"
 	else
 		out -n "\r\e[${NETSTAT}C${OFF}"
 		printf '%20s' "« ${NETWORK%/*} »"
@@ -1188,11 +1190,32 @@ prompt() {
 		frame
 		reset
 		pi500 attract
+		sudo dpkg -l firmware-brcm80211 | tail -1
+		out
 		nmcli device status
-		ip -f inet addr list dev wlan0 | head -2
-		out "Inspect \e[1m/etc/wpa_supplicant/wpa_supplicant.conf\e[m for any SSID(s):"
-		grep -e ssid -e psk /etc/wpa_supplicant/wpa_supplicant.conf
-		anykey
+		out
+		CONNECTION=$( nmcli -g GENERAL.CONNECTION device show wlan0 )
+		if [ -z "$CONNECTION" ]; then
+			CONNECTION=$( basename `ls /etc/NetworkManager/system-connections/*.nmconnection` )
+			CONNECTION="${CONNECTION%.*}"
+		fi
+		if [ -z "$NETWORK" -a -n "$CONNECTION" ]; then
+			#/etc/NetworkManager/system-connections/${CONNECTION}.nmconnection
+			#autoconnect-retries=0
+			any="to reconnect ${ON}${CONNECTION}${OFF}"
+			click
+			if anykey ; then
+				nmcli --ask connection up "$CONNECTION" || CONNECTION=
+			else
+				gameover
+			fi
+		fi
+		nmcli general
+		if [ -z "$CONNECTION" ]; then
+			frame "No wireless connection -- try again or use Desktop control"
+		fi
+		click
+		anykey 20
 		gameover
 		;;
 	F8)
@@ -1302,6 +1325,13 @@ kiosk()
 			[ "$name" = "tutorial" ] && name="$prior"
 		done
  		sed -i 's/systems and lists" value=".*"/systems and lists" value="'"$name"'"/' .emulationstation/themesettings/es-theme-zmax.sys
+ 		prior=$( grep 'bot motion' .emulationstation/themesettings/es-theme-zmax.sys | awk -F'"' '{print $4}' )
+ 		name="$prior"
+		readarray -t names < <( grep 'bot motion' .emulationstation/themes/es-theme-zmax/theme.xml | awk -F'"' '{print $4}' )
+		while [ "$name" = "$prior" ]; do
+			name="${names[$(( RANDOM % ${#names[@]} ))]}"
+		done
+ 		sed -i 's/bot motion" value=".*"/bot motion" value="'"$name"'"/' .emulationstation/themesettings/es-theme-zmax.sys
 		;;
 	cart)
 		pi500 game es
@@ -1365,7 +1395,7 @@ play() {
 	ln -sf "$BGM" $RA/assets/sounds/bgm.ogg 
 	# play!
 	result=0
-	retroarch --config=$RT/retroarch.cfg --log-file=$RT/runtime.log -v "$@" &> /dev/null || result=1
+	retroarch --config=$RA/retroarch.cfg --log-file=$RT/runtime.log -v "$@" &> /dev/null || result=1
 	frame "Your play time: ${DIM}`grep 'Content ran for' $RT/runtime.log | head -1 | awk -F': ' '{print $2}'`"
 	dualsense
 	volume "$MASTER"
@@ -1379,7 +1409,7 @@ EOD
 
 qstart() {
 	lrtl
-	play --appendconfig="$PLAY|$RA/one-shot.cfg" "$@"
+	play "--appendconfig=$PLAY|$RA/one-shot.cfg" "$@"
 }
 
 arcade() {
@@ -1399,7 +1429,7 @@ cheevos() {
 	content="`echo $@ | awk -F/ '{print $5}'`"
 	content="${content%.*}"
 	lrtl
-	play --appendconfig="$PLAY|$RA/one-shot.cfg|$RA/cheevos.cfg" "$@"
+	play "--appendconfig=$PLAY|$RA/one-shot.cfg|$RA/cheevos.cfg" "$@"
 }
 
 audio() {
@@ -1445,8 +1475,6 @@ myinet() {
 		[ ${#NETWORK} -gt 15 ] && NETWORK="Internet ${ON}ON${OFF}"
 	else
 		NETWORK=""
-		#/etc/NetworkManager/system-connections/preconfigured.nmconnection
-		#autoconnect-retries=0
 	fi
 }
 
@@ -1862,7 +1890,7 @@ TAB)
 		FONT=$( ls -t $RA/fonts/*.ttf | tail -1 )
 		touch "${FONT}"
  		sed -i 's/xmb_font = ".*"/xmb_font = "'${FONT//\//\\/}'"/' $RT/retroarch.cfg
-		play --appendconfig="$PLAY|$RA/cheevos.cfg"
+		play "--appendconfig=$PLAY|$RA/cheevos.cfg"
 		gameover
 	fi
 	;;
@@ -1907,7 +1935,7 @@ attract)
 			&& SHADER=("user/old-composite.slangp" "shaders_slang/film/technicolor.slangp") \
 			|| SHADER=("user/old-vcr.slangp" "shaders_slang/film/technicolor.slangp")
 		echo "${ARGS}" | xargs -t timeout -k 3 -s SIGTERM 37 \
-			retroarch --config=$RT/retroarch.cfg --appendconfig="$PLAY|$RA/attract.cfg" \
+			retroarch --config=$RT/retroarch.cfg "--appendconfig=$PLAY|$RA/attract.cfg" \
 			--max-frames=$(( 30 * 60 )) --set-shader="$RA/shaders/${SHADER[$(( RANDOM % 2 ))]}" \
 			&> /dev/null
 		if [ $? -eq 125 ]; then
@@ -1949,9 +1977,11 @@ attract)
 		tokens=$(grep 'token = ' $HOME/.config/rclone/rclone.conf | awk -F' = ' '{print $2}' | head -1)
 		sed -i 's|token = .*|token = '$tokens'|' $HOME/.config/rclone/rclone.conf
 		mkdir "$RT/Retro"
+		out "Mounting Retro drive -- please wait."
 		rclone mount Retro: "$RT/Retro" --read-only --daemon
 		SRC="$RT/Retro/updates"
-		sudo rclone copy --progress --update "$SRC/etc" ":local,links:/etc"
+		rclone copy --progress --update "$SRC/etc" ":local,links:$RT/etc"
+		sudo rsync -av "$RT/etc/" /etc/
 		rclone copy --progress --update "$SRC/pi" ":local,links:$HOME"
 		chmod +x $HOME/bin/* $HOME/.local/bin/*
 		rclone copy --progress --update "$SRC/retroarch" ":local,links:$RA"
@@ -1999,6 +2029,7 @@ LALT)
 
 	case $choice in
 	[2-4])
+		[ "`readlink $RA/ES.cfg`" = "$RA/console.cfg" ] || ln -sf "$RA/console.cfg" "$RA/ES.cfg"
 		chvt $choice
 		;;
 	*)

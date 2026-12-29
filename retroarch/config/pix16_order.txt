@@ -1,0 +1,41 @@
+# pix16: the order of the systems screen.
+MAME 2003-Plus
+MAME
+FBNeo - Arcade Games
+Nintendo - Game Boy Advance
+Sony - PlayStation Portable
+Atari - 2600
+Atari - 800
+Atari - 7800
+Commodore - VIC-20
+C64
+C64 Home Computer
+C64 Replay
+Apple - IIGS
+Commodore - Amiga
+Sega - Master System - Mark III
+Nintendo - Nintendo Entertainment System
+Nintendo - Super Nintendo Entertainment System
+Sony - PlayStation
+DOS
+NEC - PC Engine - TurboGrafx 16
+Sega - Mega Drive - Genesis
+Nintendo - Nintendo 64
+Sega - 32X
+SNK - Neo Geo CD
+Nintendo - GameCube
+Sony - PlayStation 2
+Coleco - ColecoVision
+Commodore - Plus-4
+GCE - Vectrex
+Mattel - Intellivision
+Atari - Lynx
+Nintendo - Game Boy
+Nintendo - Game Boy Color
+Nintendo - Pokemon Mini
+Nintendo - Virtual Boy
+Sega - Game Gear
+SNK - Neo Geo Pocket
+SNK - Neo Geo Pocket Color
+Ageless
+Museum

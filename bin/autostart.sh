@@ -1,7 +1,10 @@
 #!/bin/bash
+exec > "${0%.*}.log" 2>&1
+[ -z "$MODEL" ]	&& export MODEL=$(grep Model /proc/cpuinfo | head -1 | awk -F': ' '{ print $2 }' | awk '{ print $2$3 }')
+echo "MODEL=$MODEL"
 #
 # helpers for starting up into console or desktop session
-
+#
 makelink() {
 	[ "$( file -b "${2}" | cut -d' ' -f4- )" = "${1}" ] || ln -sf "${1}" "${2}"
 }
@@ -89,7 +92,9 @@ case $MODEL in
 linux)
 	;;
 Pi4*)
-	sed -i 's/menu_shader_pipeline = ".*"/menu_shader_pipeline = "0"/' "$RT/retroarch.cfg"
+	sudo rm -f /etc/apt/preferences.d/pin-firmware-brcm80211 &> /dev/null
+	makelink "Background-1.jpg" "$RA/assets/wallpapers/Background.jpg"
+	sed -i 's/menu_shader_pipeline = ".*"/menu_shader_pipeline = "1"/' "$RT/retroarch.cfg"
 	makelink "libCameraInterface.pi4" "$RA/scripts/Lightgun/Application/libCameraInterface.so"
 	makelink "libSdlInterface.pi4" "$RA/scripts/Lightgun/Application/libSdlInterface.so"
 	shader=$( grep shader_enable "$RA/config/Beetle PCE/Beetle PCE.cfg" | awk -F= '{ print $2 }' | tr -d [:punct:][:space:] )
@@ -117,6 +122,13 @@ Pi4*)
 	makelink "../zfast-crt.slangp" "$RA/config/Yabause/Yabause.slangp"
 	;;
 Pi5*)
+	sudo ln -sf /home/pi/Documents/pin-firmware-brcm80211 /etc/apt/preferences.d/pin-firmware-brcm80211
+	let -n effect=$(( RANDOM % 4 + 2 ))
+	makelink "Background-$effect.jpg" "$RA/assets/wallpapers/Background.jpg"
+	sed -i 's/menu_shader_pipeline = ".*"/menu_shader_pipeline = "'$effect'"/' "$RT/retroarch.cfg"
+	cd ~/build
+		sudo apt-get install ./firmware-brcm80211_20250410-2_all.deb -y
+	cd -
 	makelink "libCameraInterface.pi5" "$RA/scripts/Lightgun/Application/libCameraInterface.so"
 	makelink "libSdlInterface.pi5" "$RA/scripts/Lightgun/Application/libSdlInterface.so"
 	shader=$( grep shader_enable "$RA/config/Beetle PCE/Beetle PCE.cfg" | awk -F= '{ print $2 }' | tr -d [:punct:][:space:] )

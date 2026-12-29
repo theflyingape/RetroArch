@@ -1,6 +1,6 @@
 stella_console = "auto"
-stella_crop_hoverscan = "enabled"
-stella_crop_voverscan = "16"
+stella_crop_hoverscan = "disabled"
+stella_crop_voverscan = "12"
 stella_detect_ntsc50 = "disabled"
 stella_detect_pal60 = "disabled"
 stella_dpc_pitch = "20000"

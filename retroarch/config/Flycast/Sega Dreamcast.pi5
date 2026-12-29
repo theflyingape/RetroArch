@@ -1,4 +1,3 @@
 input_auto_game_focus = "0"
 input_overlay = ""
 input_overlay_enable = "false"
-video_driver = "vulkan"

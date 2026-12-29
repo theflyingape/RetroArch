@@ -1,15 +1,19 @@
 <?xml version="1.0"?>
 <config>
+	<bool name="CheevosCheckIndexesAtStart" value="true" />
 	<bool name="ClockMode12" value="true" />
+	<bool name="EnableSounds" value="true" />
 	<bool name="FavoritesFirst" value="true" />
 	<bool name="HiddenSystemsShowGames" value="false" />
 	<bool name="ParseGamelistOnly" value="true" />
 	<bool name="PreloadMedias" value="true" />
 	<bool name="PreloadUI" value="true" />
+	<bool name="PublicWebAccess" value="true" />
 	<bool name="ShowManualIcon" value="true" />
 	<bool name="ShowSaveStates" value="true" />
 	<bool name="StopMusicOnScreenSaver" value="false" />
 	<bool name="VideoAudio" value="false" />
+	<bool name="VideoLowersMusic" value="false" />
 	<bool name="global.netplay" value="true" />
 	<bool name="global.retroachievements" value="true" />
 	<bool name="global.retroachievements.challenge_indicators" value="true" />
@@ -18,15 +22,13 @@
 	<bool name="global.retroachievements.leaderboards" value="true" />
 	<bool name="global.retroachievements.richpresence" value="true" />
 	<int name="MaxVRAM" value="250" />
-	<int name="MusicVolume" value="75" />
+	<int name="MusicVolume" value="60" />
 	<int name="ScreenSaverSwapImageTimeout" value="30000" />
 	<int name="ScreenSaverTime" value="240000" />
 	<int name="audio.display_titles_time" value="5" />
 	<int name="recent.sort" value="7" />
 	<string name="CollectionSystemsAuto" value="4players,_adventure,_beatemup,_casino,_educational,_fight,_pinball,_platform,_racedriving,_roleplayings,_shootemup,_shooter,_sports,_strategy,all,favorites,retroachievements" />
 	<string name="GamelistViewStyle" value="video" />
-	<string name="Scraper" value="ArcadeDB" />
-	<string name="ScrapperImageSrc" value="sstitle" />
 	<string name="ScreenSaverBehavior" value="random video" />
 	<string name="ScreenSaverDecorations" value="random" />
 	<string name="ScreenSaverGameInfo" value="start &amp; end" />
@@ -36,12 +38,17 @@
 	<string name="StartupSystem" value="retroachievements" />
 	<string name="ThemeRegionName" value="us" />
 	<string name="ThemeSet" value="Hypermax-Plus-PixN" />
-	<string name="audio.volume" value="60" />
+	<string name="audio.volume" value="50" />
+	<string name="daphne.HiddenExt" value="zip" />
+	<string name="daphne.ShowFlags" value="auto" />
+	<string name="gba.FolderViewMode" value="always" />
+	<string name="gba.ShowFlags" value="auto" />
 	<string name="global.netplay.nickname" value="MAGA Pi Punk" />
 	<string name="global.netplay.port" value="55435" />
 	<string name="global.retroachievements.password" value="pimagatrial" />
-	<string name="global.retroachievements.token" value="lJxkgTouN4boYOlf" />
+	<string name="global.retroachievements.token" value="M7HrVNcVoXxb3kzD" />
 	<string name="global.retroachievements.username" value="magapi" />
+	<string name="global.retroachievements.webapikey" value="pxu0FeZdtRBb9SNX587ILRYmT4rRCFtW" />
 	<string name="global.savestates" value="2" />
 	<string name="global.smooth" value="1" />
 	<string name="global.video_driver" value="vulkan" />

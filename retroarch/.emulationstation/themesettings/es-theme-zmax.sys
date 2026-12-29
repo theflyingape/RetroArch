@@ -23,7 +23,7 @@
 	<bool name="global.retroachievements.leaderboards" value="true" />
 	<bool name="global.retroachievements.richpresence" value="true" />
 	<int name="AntiAliasing" value="2" />
-	<int name="MaxVRAM" value="380" />
+	<int name="MaxVRAM" value="500" />
 	<int name="MusicVolume" value="60" />
 	<int name="ScreenSaverSwapImageTimeout" value="30000" />
 	<int name="ScreenSaverTime" value="240000" />
@@ -183,15 +183,18 @@
 	<string name="mame[&quot;vanguard.zip&quot;].emulator" value="libretro" />
 	<string name="mame[&quot;xmen.zip&quot;].core" value="fbneo" />
 	<string name="mame[&quot;xmen.zip&quot;].emulator" value="libretro" />
-	<string name="subset.Iconset" value="PSX" />
+	<string name="subset.Game Logo" value="Logo big" />
+	<string name="subset.Iconset" value="ps5" />
 	<string name="subset.Sound" value="yoshi" />
-	<string name="subset.bot motion" value="luna himek" />
+	<string name="subset.System Logo" value="Logo long" />
+	<string name="subset.bot motion" value="tails" />
 	<string name="subset.clock" value="big" />
+	<string name="subset.fan" value="off" />
 	<string name="subset.font color" value="Yellow" />
 	<string name="subset.font glow" value="red" />
-	<string name="subset.font size" value="big" />
+	<string name="subset.font glow color" value="orange" />
 	<string name="subset.font type" value="neon" />
 	<string name="subset.menu color" value="Sky Blue" />
-	<string name="subset.systems and lists" value="scene 6=robux and steve" />
+	<string name="subset.systems and lists" value="scene 5=michael myers" />
 	<string name="updates.type" value="stable" />
 </config>

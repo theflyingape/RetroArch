@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config>
+	<int name="MaxVRAM" value="1000" />
+	<int name="MusicVolume" value="60" />
+	<int name="ScreenSaverSwapImageTimeout" value="30000" />
+	<string name="ThemeSet" value="es-theme-Animatics-DX" />
+</config>
